@@ -1,4 +1,4 @@
-package hu.szamalk.model;
+package hu.szamalk.idomok;
 
 public abstract class FaIdom {
     private static double fajsuly = 0.8;
@@ -10,5 +10,9 @@ public abstract class FaIdom {
 
     public String toString(){
         return "";
+    }
+
+    public static double getFajsuly() {
+        return fajsuly;
     }
 }

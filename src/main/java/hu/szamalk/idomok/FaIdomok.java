@@ -1,13 +1,23 @@
-package hu.szamalk.model;
+package hu.szamalk.idomok;
 
+import javafx.embed.swing.JFXPanel;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FaIdomok {
     private List<FaIdom> idomok;
+    MediaPlayer mediaPlayer;
 
     public FaIdomok(){
         idomok = new ArrayList<>();
+        new JFXPanel();
+        URL resource = FaIdomok.class.getResource("/Run.mp3");
+        Media media = new Media(resource.toExternalForm());
+        mediaPlayer = new MediaPlayer(media);
     }
 
     public double osszSuly(){
@@ -55,6 +65,16 @@ public class FaIdomok {
     }
 
     public void run(){
-        Media
+        mediaPlayer.stop();
+        mediaPlayer.play();
+    }
+
+    public List<FaIdom> getLista() {
+        List<FaIdom> newStrs = new ArrayList<>(idomok);
+        return newStrs;
+    }
+
+    public void ujIdom(FaIdom fi){
+        idomok.add(fi);
     }
 }

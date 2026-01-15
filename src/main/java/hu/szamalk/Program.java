@@ -1,6 +1,6 @@
 package hu.szamalk;
 
-import hu.szamalk.model.FaIdomok;
+import hu.szamalk.idomok.FaIdomok;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
