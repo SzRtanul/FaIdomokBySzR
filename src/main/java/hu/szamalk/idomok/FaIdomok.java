@@ -7,6 +7,7 @@ import javafx.scene.media.MediaPlayer;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.application.Platform;
 
 public class FaIdomok {
     private List<FaIdom> idomok;
@@ -18,6 +19,9 @@ public class FaIdomok {
         URL resource = FaIdomok.class.getResource("/Run.mp3");
         Media media = new Media(resource.toExternalForm());
         mediaPlayer = new MediaPlayer(media);
+        mediaPlayer.setOnEndOfMedia(() -> {
+            Platform.exit();
+        });
     }
 
     public double osszSuly(){
